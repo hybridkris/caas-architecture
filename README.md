@@ -243,3 +243,38 @@ This work is released under [MIT License](LICENSE).
 ---
 
 *CaaS — Consciousness as a Service — Reference Architecture v0.1 — 2026*
+
+---
+
+## Building this page
+
+`index.html` is generated. Edit `scripts/architecture.json` for content, then:
+
+```bash
+python3 scripts/build_caas.py
+```
+
+The build is deterministic — rerunning reproduces the file byte-for-byte.
+
+The page renders **without JavaScript and loads nothing from a CDN**. The previous
+version pulled React, ReactDOM and Babel-standalone from cdnjs and transpiled JSX in
+the browser on every load; the diagram is now static SVG and every detail section is
+present in the DOM, with the diagram layers as anchors into them.
+
+### Colour
+
+The four bands are a **stack**, not five independent categories, so they take a
+one-hue ordinal ramp rather than five accent colours. Five categorical hues cannot be
+reliably told apart under simulated protan/deutan vision at any ordering — the ramp
+instead encodes something true, namely depth in the stack. Validated against the
+ordinal checks (monotone lightness, adjacent ΔL ≥ 0.06, light end clears 2:1, hue
+spread 0°) in both themes. The two substrate paths sit at the same depth and share a
+step; they are told apart by their labels, which is what actually distinguishes them.
+
+### Design tokens
+
+`scripts/tokens.css` is shared with the other krisrockwell.io sites — Univers Next Pro
+Heavy Condensed for headings, Plantin for running text, OCR B for labels and diagram
+text. All three are commercial Monotype faces and are **not bundled**; each stack names
+the real face first and falls back if it is absent. The file is duplicated rather than
+shared, because Pages cannot pull a file across repositories.

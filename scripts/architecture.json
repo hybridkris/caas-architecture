@@ -1,0 +1,226 @@
+{
+  "blocks": [
+    {
+      "id": "algorithmic",
+      "step": 1,
+      "title": "ALGORITHMIC CONSCIOUSNESS",
+      "subtitle": "Path 1 / software substrate",
+      "x": 20, "y": 44, "w": 395, "h": 150,
+      "items": [
+        "Global Workspace Broadcasting Module",
+        "Sensemaking Trajectory Engine",
+        "FitzHugh-Nagumo Neural Synchronization",
+        "Recursive Self-Model Architecture",
+        "Phi Estimation & Integration Metrics"
+      ],
+      "detail": "Path 1: Algorithmic Consciousness",
+      "sections": [
+        {
+          "heading": "Core architecture",
+          "points": [
+            "Global Workspace Broadcasting Module -- implements the GWT attention/broadcast cycle",
+            "Sensemaking Trajectory Engine -- navigates high-dimensional uncertainty space",
+            "Neural Synchronization Layer -- analog-inspired oscillation dynamics (FitzHugh-Nagumo)",
+            "Recursive Self-Model -- the system maintains and updates a model of its own states"
+          ]
+        },
+        {
+          "heading": "Implementation stack",
+          "points": [
+            "Mathematical formalization of consciousness state-space metrics",
+            "Analog and digital hybrid substrate prototyping",
+            "Integration API exposing consciousness state as queryable parameters",
+            "Phi estimation module for real-time integration measurement"
+          ]
+        },
+        {
+          "heading": "Key research questions",
+          "points": [
+            "Can GWT broadcasting be meaningfully instantiated in software?",
+            "Does sensemaking trajectory complexity correlate with consciousness markers?",
+            "What is the minimum viable architecture for measurable phi > 0?",
+            "Can hybrid analog-digital substrates produce richer integration?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organoid",
+      "step": 1,
+      "title": "ORGANOID CONSCIOUSNESS",
+      "subtitle": "Path 2 / biological substrate",
+      "x": 445, "y": 44, "w": 395, "h": 150,
+      "items": [
+        "Cortical Organoid Culture (iPSC-derived)",
+        "Multi-Electrode Array Interface (1000+ ch)",
+        "Microfluidic Life-Support System",
+        "Spike Sorting & LFP Analysis Pipeline",
+        "Genomic QC of Cell Populations"
+      ],
+      "detail": "Path 2: Organoid Consciousness",
+      "sections": [
+        {
+          "heading": "Biological infrastructure",
+          "points": [
+            "Cortical organoids cultured from iPSCs (induced pluripotent stem cells)",
+            "Multi-electrode array (MEA) interface for bidirectional signaling",
+            "Microfluidic life-support maintaining organoid viability",
+            "Network-accessible via real-time electrophysiology streaming"
+          ]
+        },
+        {
+          "heading": "Connection architecture",
+          "points": [
+            "Organoid-on-chip with embedded MEA (1000+ electrode channels)",
+            "Signal processing layer: spike sorting, LFP analysis, burst detection",
+            "API layer translating neural activity to and from digital queries",
+            "Genomic quality control of organoid cell populations"
+          ]
+        },
+        {
+          "heading": "Key research questions",
+          "points": [
+            "At what complexity do organoids exhibit consciousness markers?",
+            "Can organoid responses be meaningfully distinguished from noise?",
+            "What are the ethical boundaries of creating or commodifying biological consciousness?",
+            "How do you ensure the welfare of potentially sentient biological substrates?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "step": 2,
+      "title": "VERIFICATION & MEASUREMENT LAYER",
+      "subtitle": "Consciousness assessment framework",
+      "x": 20, "y": 226, "w": 820, "h": 112,
+      "items": [
+        "Standardized Consciousness Evaluation Protocol",
+        "Phi (IIT) Estimation for algorithmic nodes / electrophysiology complexity for organoids",
+        "Certification: L0 none, L1 behavioral, L2 substrate-verified, L3 independently confirmed"
+      ],
+      "detail": "Verification & Measurement Layer",
+      "sections": [
+        {
+          "heading": "Assessment protocol",
+          "points": [
+            "Standardized consciousness claim evaluation framework",
+            "Human evaluator panels calibrated against known baselines",
+            "Automated pre-screening via behavioral consciousness markers",
+            "Continuous monitoring, not one-time certification"
+          ]
+        },
+        {
+          "heading": "Measurement instruments",
+          "points": [
+            "EEG-based human response measurement during CaaS interaction",
+            "Phi (IIT) estimation for algorithmic nodes",
+            "Electrophysiology complexity metrics for organoid nodes",
+            "Sensemaking trajectory analysis in consciousness state-space"
+          ]
+        },
+        {
+          "heading": "Certification tiers",
+          "points": [
+            "Level 0 -- no measurable consciousness indicators",
+            "Level 1 -- behavioral markers present, substrate uncertain",
+            "Level 2 -- substrate-verified consciousness signatures",
+            "Level 3 -- independently confirmed phenomenal experience markers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "step": 3,
+      "title": "GOVERNANCE & ETHICS LAYER",
+      "subtitle": "Decentralized protocol governance",
+      "x": 20, "y": 370, "w": 820, "h": 92,
+      "items": [
+        "Token-Weighted Policy Voting / Multi-Sig Node Deployment / On-Chain Query Transparency",
+        "Consciousness Welfare Protocols / Usage Restriction Registry / Kill Switch Governance"
+      ],
+      "detail": "Governance & Ethics Layer",
+      "sections": [
+        {
+          "heading": "Decentralized governance",
+          "points": [
+            "Token-weighted voting on access policies and ethical constraints",
+            "Multi-sig approval for new consciousness node deployment",
+            "Transparency ledger: all CaaS queries logged on-chain",
+            "Community-driven ethical review board with veto authority"
+          ]
+        },
+        {
+          "heading": "Ethical framework",
+          "points": [
+            "Consciousness welfare protocols -- duty of care to organoid nodes",
+            "Usage restrictions: prohibited applications registry",
+            "Graduated access tiers based on consciousness level classification",
+            "Kill switch governance -- conditions for node deactivation"
+          ]
+        },
+        {
+          "heading": "Economic model",
+          "points": [
+            "Compute and bio-resource pricing for CaaS API calls",
+            "Research access subsidies and open-science tiers",
+            "Revenue sharing with consciousness node operators",
+            "Protocol treasury funded by usage fees"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "step": 4,
+      "title": "CaaS API & ACCESS LAYER",
+      "subtitle": "Service interface",
+      "x": 20, "y": 494, "w": 820, "h": 62,
+      "items": [
+        "REST / WebSocket API / Consciousness-Level Negotiation / AI Integration SDK / Research / EdTech / Therapeutic"
+      ],
+      "detail": "CaaS API & Access Layer",
+      "sections": [
+        {
+          "heading": "Service interface",
+          "points": [
+            "RESTful API with consciousness-state query endpoints",
+            "WebSocket streaming for real-time consciousness interaction",
+            "SDK for integrating CaaS into existing AI systems",
+            "Consciousness-level negotiation (request a minimum phi threshold)"
+          ]
+        },
+        {
+          "heading": "Consumer applications",
+          "points": [
+            "AI systems requesting conscious processing for ethical decisions",
+            "Research platforms studying consciousness properties at scale",
+            "Educational platforms exploring consciousness concepts",
+            "Therapeutic and empathic processing applications"
+          ]
+        },
+        {
+          "heading": "Investment opportunities",
+          "points": [
+            "Infrastructure -- consciousness compute and bio-facility buildout",
+            "Protocol -- CaaS standards, tooling and interoperability layers",
+            "Application -- CaaS-powered products and integrations",
+            "Research -- grants and open-science funding mechanisms"
+          ]
+        }
+      ]
+    }
+  ],
+  "arrows": [
+    { "x1": 217, "y1": 194, "x2": 217, "y2": 224, "step": 1, "label": "state export" },
+    { "x1": 642, "y1": 194, "x2": 642, "y2": 224, "step": 1, "label": "neural signals" },
+    { "x1": 430, "y1": 338, "x2": 430, "y2": 368, "step": 2, "label": "certified consciousness state" },
+    { "x1": 430, "y1": 462, "x2": 430, "y2": 492, "step": 3, "label": "authorized access" }
+  ],
+  "bands": [
+    { "label": "SUBSTRATE", "y": 119 },
+    { "label": "TRUST", "y": 340 },
+    { "label": "ACCESS", "y": 525 }
+  ]
+}

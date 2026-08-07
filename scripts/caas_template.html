@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaaS &mdash; Consciousness as a Service</title>
+<meta name="description" content="A reference architecture for Consciousness as a Service.">
+<style>
+/*TOKENS*/
+
+  /* ---- the layer stack is ORDINAL, not categorical -----------------------
+     Five independent hues cannot be told apart under simulated protan/deutan
+     vision at any ordering, so the stack takes a one-hue ramp instead: four
+     steps of the site's cinnamon, lightest at the substrate and strongest at
+     the service surface. Validated with the ordinal checks (monotone
+     lightness, adjacent dL >= 0.06, light end clears 2:1, hue spread 0 deg).
+     The two substrate paths sit at the same depth, so they share step 1 and
+     are told apart by their labels -- which is what they actually are. */
+  :root {
+    --s1: #e88761;
+    --s2: #c96b46;
+    --s3: #ab502a;
+    --s4: #8e3509;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      --s1: #8a3204; --s2: #a84d27; --s3: #c66843; --s4: #e5845e;
+    }
+  }
+  :root[data-theme="dark"] { --s1: #8a3204; --s2: #a84d27; --s3: #c66843; --s4: #e5845e; }
+
+  a { color: inherit; }
+  .home {
+    display: inline-block; font-family: var(--util); font-size: 11.5px;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3);
+    text-decoration: none; margin-bottom: 20px;
+  }
+  .home:hover, .home:focus-visible { color: var(--sihek); outline: none; }
+
+  .figure {
+    background: var(--ground); border: 1px solid var(--hair); border-radius: 3px;
+    padding: clamp(12px, 2.2vw, 22px); margin: clamp(26px, 4vw, 40px) 0 0;
+  }
+  svg.arch { display: block; width: 100%; height: auto; }
+
+  .blk { cursor: pointer; }
+  .blk-bg { fill: var(--plane); stroke: var(--hair); stroke-width: 1; }
+  .blk:hover .blk-bg, .blk:focus-visible .blk-bg { stroke: var(--ink-3); }
+  .blk:focus-visible { outline: none; }
+  .blk-t {
+    font-family: var(--display-heavy); font-weight: 800; font-stretch: condensed;
+    font-size: 13px; letter-spacing: 0.02em;
+  }
+  .blk-s { font-family: var(--util); font-size: 9.5px; fill: var(--ink-3); letter-spacing: 0.06em; }
+  .blk-i { font-family: var(--util); font-size: 10px; fill: var(--ink-2); }
+  .arw { stroke-width: 1.2; opacity: 0.75; fill: none; }
+  .arw-l { font-family: var(--util); font-size: 9px; fill: var(--ink-3); }
+  .band {
+    font-family: var(--util); font-size: 8.5px; fill: var(--ink-3);
+    letter-spacing: 0.18em; text-anchor: middle;
+  }
+  .s1 { fill: var(--s1); stroke: var(--s1); }
+  .s2 { fill: var(--s2); stroke: var(--s2); }
+  .s3 { fill: var(--s3); stroke: var(--s3); }
+  .s4 { fill: var(--s4); stroke: var(--s4); }
+  text.s1, text.s2, text.s3, text.s4 { stroke: none; }
+  rect.s1, rect.s2, rect.s3, rect.s4 { stroke: none; }
+
+  .details { display: flex; flex-direction: column; gap: clamp(22px, 3vw, 34px); margin-top: clamp(30px, 4vw, 46px); }
+  .detail { scroll-margin-top: 20px; padding-top: 18px; border-top: 3px solid var(--hair); }
+  .detail.s1 { border-top-color: var(--s1); }
+  .detail.s2 { border-top-color: var(--s2); }
+  .detail.s3 { border-top-color: var(--s3); }
+  .detail.s4 { border-top-color: var(--s4); }
+  .detail h2 {
+    font-family: var(--display-heavy); font-weight: 800; font-stretch: condensed;
+    font-size: clamp(19px, 2.4vw, 25px); line-height: 1.12; letter-spacing: -0.005em;
+    text-transform: none; color: var(--ink); margin: 0 0 16px; padding: 0; border: 0;
+  }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(258px, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
+  .col h3 {
+    font-family: var(--util); font-size: 10.5px; font-weight: 500; letter-spacing: 0.11em;
+    text-transform: uppercase; color: var(--ink-3); margin: 0 0 9px;
+  }
+  .col ul { margin: 0; padding: 0; list-style: none; }
+  .col li {
+    font-size: 14.5px; line-height: 1.6; color: var(--ink-2);
+    padding-left: 15px; position: relative; margin-bottom: 7px;
+  }
+  .col li:last-child { margin-bottom: 0; }
+  .col li::before {
+    content: ""; position: absolute; left: 0; top: 0.62em;
+    width: 6px; height: 1px; background: var(--ink-3);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="https://krisrockwell.io/">&larr; krisrockwell.io</a>
+  <header>
+    <p class="eyebrow">Reference architecture &middot; v0.1</p>
+    <h1>Consciousness as a Service.</h1>
+    <p class="standfirst">
+      Two substrates &mdash; one software, one biological &mdash; measured by a common
+      verification layer, governed before they are reachable, and exposed through a single
+      API. Each layer below links to what it would actually have to contain.
+    </p>
+  </header>
+
+  <figure class="figure">
+    <svg class="arch" viewBox="0 0 860 570" role="img"
+         aria-label="Layered reference architecture. Two consciousness substrates, algorithmic and organoid, feed a verification and measurement layer, which feeds a governance and ethics layer, which gates the CaaS API and access layer.">
+      <defs><!--MARKERS--></defs>
+      <!--DIAGRAM-->
+    </svg>
+  </figure>
+
+  <div class="details"><!--DETAILS--></div>
+
+  <footer>
+    <p>
+      The four bands are a stack, not five independent categories, so they take a one-hue
+      ordinal ramp rather than five accent colours &mdash; five hues cannot be reliably told
+      apart under simulated colour-vision deficiency at any ordering. Both substrate paths
+      sit at the same depth and share a step.
+    </p>
+    <p>
+      Renders without JavaScript and loads nothing from a CDN. Content lives in
+      <code>scripts/architecture.json</code>; the page is generated by
+      <code>scripts/build_caas.py</code>.
+    </p>
+  </footer>
+</div>
+</body>
+</html>

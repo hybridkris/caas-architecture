@@ -1,418 +1,336 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CaaS — Consciousness as a Service</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #0a0e1a; font-family: system-ui, -apple-system, sans-serif; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaaS &mdash; Consciousness as a Service</title>
+<meta name="description" content="A reference architecture for Consciousness as a Service.">
+<style>
+/* Shared design tokens for the sihek project pages.
+   Inlined at build time into both index.html and figures/moat.html so the
+   two pages cannot drift, and each stays self-contained (artifact CSP
+   blocks external stylesheets). */
+
+:root {
+    color-scheme: light;
+    --ground:      #eef1f3;
+    --plane:       #e5e9ec;
+    --ink:         #10161b;
+    --ink-2:       #46525c;
+    --ink-3:       #77848d;
+    --hair:        #d2d9dd;
+    --ring:        #c3ccd2;
+    --void:        rgba(16, 22, 27, 0.055);
+    --void-edge:   rgba(16, 22, 27, 0.16);
+    --moat:        rgba(166, 61, 2, 0.05);
+    --moat-edge:   rgba(166, 61, 2, 0.5);
+    --halcyon:     #5e82da;
+    --alcedo:      #0a8d83;
+    --ceryle:      #7c3b77;
+    --outgroup:    #6f7378;
+    --sihek:       #a63d02;
+    --chip:        rgba(238, 241, 243, 0.9);
+
+    /* Headings -- Univers Next Pro (Monotype, commercial). Fallbacks follow the
+       neo-grotesque line: earlier Univers releases, then Helvetica Neue. */
+    --display: "Univers Next Pro", "Univers LT Pro", "Univers LT Std",
+               Univers, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    /* Headings take the Heavy Condensed cut. Named explicitly first, in the
+       variants Monotype ships it under, so a single-style install is found;
+       the font-weight/font-stretch pair below picks the same cut when the full
+       family is installed instead. Falls through to --display. */
+    --display-heavy: "Univers Next Pro Heavy Cond", "UniversNextPro-HeavyCond",
+                     "Univers Next Pro Heavy Condensed", "Univers Next Pro Cond",
+                     "Univers LT Pro 67 Bold Condensed", "HelveticaNeue-CondensedBlack",
+                     var(--display);
+
+    /* Body -- Plantin (Monotype, commercial). Times was drawn with Plantin as its
+       model, so the Times line is a principled fallback rather than a lazy one;
+       PT Serif is listed first because its large x-height, modest contrast and
+       sturdy wedge serifs are closer to Plantin's colour on screen. */
+    --body: Plantin, "Plantin MT Pro", "Plantin MT Std", "Plantin Std",
+            "PT Serif", "Times New Roman", Times, serif;
+
+    /* Labels, numbers, code -- OCR B (Monotype, commercial). Nothing on a stock
+       system resembles it, so the fallback is simply the best available mono. */
+    --util: "OCR B", "OCR-B", "OCRB", "OCR B Std", "OCRB Medium",
+            ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --ground:    #0b1014;  --plane:     #070b0e;
+      --ink:       #eef3f6;  --ink-2:     #9dabb4;  --ink-3: #6d7a83;
+      --hair:      #1e262c;  --ring:      #2a343b;
+      --void:      rgba(238, 243, 246, 0.05);
+      --void-edge: rgba(238, 243, 246, 0.15);
+      --moat:      rgba(214, 96, 30, 0.07);
+      --moat-edge: rgba(214, 96, 30, 0.62);
+      --halcyon:   #5b7ed7;  --alcedo:    #32a398;
+      --ceryle:    #92508c;  --outgroup:  #8b9096;  --sihek: #b44200;
+      --chip:      rgba(11, 16, 20, 0.9);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground:    #0b1014;  --plane:     #070b0e;
+    --ink:       #eef3f6;  --ink-2:     #9dabb4;  --ink-3: #6d7a83;
+    --hair:      #1e262c;  --ring:      #2a343b;
+    --void:      rgba(238, 243, 246, 0.05);
+    --void-edge: rgba(238, 243, 246, 0.15);
+    --moat:      rgba(214, 96, 30, 0.07);
+    --moat-edge: rgba(214, 96, 30, 0.62);
+    --halcyon:   #5b7ed7;  --alcedo:    #32a398;
+    --ceryle:    #92508c;  --outgroup:  #8b9096;  --sihek: #b44200;
+    --chip:      rgba(11, 16, 20, 0.9);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--plane); color: var(--ink);
+    font-family: var(--body); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: clamp(26px, 5vw, 68px) clamp(18px, 4vw, 44px) 90px; }
+
+  header { display: flex; flex-direction: column; gap: 17px; margin-bottom: clamp(28px, 5vw, 52px); }
+  .eyebrow {
+    font-family: var(--util); font-size: 11.5px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--ink-3); margin: 0;
+  }
+  h1 {
+    font-family: var(--display-heavy); font-weight: 800; font-stretch: condensed;
+    font-size: clamp(33px, 5.6vw, 60px); line-height: 1.02;
+    letter-spacing: -0.015em; margin: 0; text-wrap: balance;
+  }
+  h1 em { font-style: italic; color: var(--sihek); }
+  .standfirst { max-width: 62ch; margin: 0; font-size: clamp(17px, 2vw, 20px); color: var(--ink-2); }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px; background: var(--hair); border: 1px solid var(--hair); margin: 24px 0 0;
+  }
+  .stat { background: var(--ground); padding: 15px 16px; }
+  .stat .v { font-family: var(--display); font-size: 27px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.1; }
+  .stat .v .u { font-size: 14px; color: var(--ink-3); font-weight: 400; }
+  .stat .k {
+    font-family: var(--util); font-size: 10.5px; letter-spacing: 0.09em;
+    text-transform: uppercase; color: var(--ink-3); margin-top: 6px;
+  }
+
+  .grid2 {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: clamp(20px, 3vw, 40px); margin-top: clamp(36px, 5vw, 58px);
+  }
+  h2 {
+    font-family: var(--util); font-size: 11.5px; font-weight: 500; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px;
+    padding-bottom: 9px; border-bottom: 1px solid var(--hair);
+  }
+  section p { margin: 0 0 13px; font-size: 15.5px; color: var(--ink-2); }
+  section p:last-child { margin-bottom: 0; }
+  em.tx { font-style: italic; }
+  strong { font-weight: 600; color: var(--ink); }
+
+  footer { margin-top: clamp(38px, 6vw, 66px); padding-top: 20px; border-top: 1px solid var(--hair); }
+  footer p {
+    font-family: var(--util); font-size: 11.5px; line-height: 1.75;
+    color: var(--ink-3); margin: 0 0 9px; max-width: 90ch;
+  }
+  footer p:last-child { margin-bottom: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+
+  /* ---- the layer stack is ORDINAL, not categorical -----------------------
+     Five independent hues cannot be told apart under simulated protan/deutan
+     vision at any ordering, so the stack takes a one-hue ramp instead: four
+     steps of the site's cinnamon, lightest at the substrate and strongest at
+     the service surface. Validated with the ordinal checks (monotone
+     lightness, adjacent dL >= 0.06, light end clears 2:1, hue spread 0 deg).
+     The two substrate paths sit at the same depth, so they share step 1 and
+     are told apart by their labels -- which is what they actually are. */
+  :root {
+    --s1: #e88761;
+    --s2: #c96b46;
+    --s3: #ab502a;
+    --s4: #8e3509;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      --s1: #8a3204; --s2: #a84d27; --s3: #c66843; --s4: #e5845e;
+    }
+  }
+  :root[data-theme="dark"] { --s1: #8a3204; --s2: #a84d27; --s3: #c66843; --s4: #e5845e; }
+
+  a { color: inherit; }
+  .home {
+    display: inline-block; font-family: var(--util); font-size: 11.5px;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3);
+    text-decoration: none; margin-bottom: 20px;
+  }
+  .home:hover, .home:focus-visible { color: var(--sihek); outline: none; }
+
+  .figure {
+    background: var(--ground); border: 1px solid var(--hair); border-radius: 3px;
+    padding: clamp(12px, 2.2vw, 22px); margin: clamp(26px, 4vw, 40px) 0 0;
+  }
+  svg.arch { display: block; width: 100%; height: auto; }
+
+  .blk { cursor: pointer; }
+  .blk-bg { fill: var(--plane); stroke: var(--hair); stroke-width: 1; }
+  .blk:hover .blk-bg, .blk:focus-visible .blk-bg { stroke: var(--ink-3); }
+  .blk:focus-visible { outline: none; }
+  .blk-t {
+    font-family: var(--display-heavy); font-weight: 800; font-stretch: condensed;
+    font-size: 13px; letter-spacing: 0.02em;
+  }
+  .blk-s { font-family: var(--util); font-size: 9.5px; fill: var(--ink-3); letter-spacing: 0.06em; }
+  .blk-i { font-family: var(--util); font-size: 10px; fill: var(--ink-2); }
+  .arw { stroke-width: 1.2; opacity: 0.75; fill: none; }
+  .arw-l { font-family: var(--util); font-size: 9px; fill: var(--ink-3); }
+  .band {
+    font-family: var(--util); font-size: 8.5px; fill: var(--ink-3);
+    letter-spacing: 0.18em; text-anchor: middle;
+  }
+  .s1 { fill: var(--s1); stroke: var(--s1); }
+  .s2 { fill: var(--s2); stroke: var(--s2); }
+  .s3 { fill: var(--s3); stroke: var(--s3); }
+  .s4 { fill: var(--s4); stroke: var(--s4); }
+  text.s1, text.s2, text.s3, text.s4 { stroke: none; }
+  rect.s1, rect.s2, rect.s3, rect.s4 { stroke: none; }
+
+  .details { display: flex; flex-direction: column; gap: clamp(22px, 3vw, 34px); margin-top: clamp(30px, 4vw, 46px); }
+  .detail { scroll-margin-top: 20px; padding-top: 18px; border-top: 3px solid var(--hair); }
+  .detail.s1 { border-top-color: var(--s1); }
+  .detail.s2 { border-top-color: var(--s2); }
+  .detail.s3 { border-top-color: var(--s3); }
+  .detail.s4 { border-top-color: var(--s4); }
+  .detail h2 {
+    font-family: var(--display-heavy); font-weight: 800; font-stretch: condensed;
+    font-size: clamp(19px, 2.4vw, 25px); line-height: 1.12; letter-spacing: -0.005em;
+    text-transform: none; color: var(--ink); margin: 0 0 16px; padding: 0; border: 0;
+  }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(258px, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
+  .col h3 {
+    font-family: var(--util); font-size: 10.5px; font-weight: 500; letter-spacing: 0.11em;
+    text-transform: uppercase; color: var(--ink-3); margin: 0 0 9px;
+  }
+  .col ul { margin: 0; padding: 0; list-style: none; }
+  .col li {
+    font-size: 14.5px; line-height: 1.6; color: var(--ink-2);
+    padding-left: 15px; position: relative; margin-bottom: 7px;
+  }
+  .col li:last-child { margin-bottom: 0; }
+  .col li::before {
+    content: ""; position: absolute; left: 0; top: 0.62em;
+    width: 6px; height: 1px; background: var(--ink-3);
+  }
+</style>
 </head>
 <body>
-    <div id="root"></div>
-    <script type="text/babel">
-const { useState } = React;
+<div class="wrap">
+  <a class="home" href="https://krisrockwell.io/">&larr; krisrockwell.io</a>
+  <header>
+    <p class="eyebrow">Reference architecture &middot; v0.1</p>
+    <h1>Consciousness as a Service.</h1>
+    <p class="standfirst">
+      Two substrates &mdash; one software, one biological &mdash; measured by a common
+      verification layer, governed before they are reachable, and exposed through a single
+      API. Each layer below links to what it would actually have to contain.
+    </p>
+  </header>
 
-const colors = {
-  bg: "#0a0e1a",
-  cardBg: "#111827",
-  border: "#1e293b",
-  accent1: "#6366f1",
-  accent2: "#10b981",
-  accent3: "#f59e0b",
-  accent4: "#ec4899",
-  accent5: "#3b82f6",
-  text: "#e2e8f0",
-  textMuted: "#94a3b8",
-  textDim: "#64748b",
-};
+  <figure class="figure">
+    <svg class="arch" viewBox="0 0 860 570" role="img"
+         aria-label="Layered reference architecture. Two consciousness substrates, algorithmic and organoid, feed a verification and measurement layer, which feeds a governance and ethics layer, which gates the CaaS API and access layer.">
+      <defs><marker id="tip1" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto"><path class="s1" d="M0 0 L7 3 L0 6 Z"/></marker><marker id="tip2" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto"><path class="s2" d="M0 0 L7 3 L0 6 Z"/></marker><marker id="tip3" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto"><path class="s3" d="M0 0 L7 3 L0 6 Z"/></marker><marker id="tip4" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto"><path class="s4" d="M0 0 L7 3 L0 6 Z"/></marker></defs>
+      <a class="blk" href="#algorithmic" aria-label="ALGORITHMIC CONSCIOUSNESS">
+<title>ALGORITHMIC CONSCIOUSNESS</title>
+<rect class="blk-bg" x="20" y="44" width="395" height="150" rx="3"/>
+<rect class="blk-rule s1" x="20" y="44" width="395" height="3"/>
+<text class="blk-t s1" x="34" y="70">ALGORITHMIC CONSCIOUSNESS</text>
+<text class="blk-s" x="34" y="85">Path 1 / software substrate</text>
+<text class="blk-i" x="34" y="106">Global Workspace Broadcasting Module</text>
+<text class="blk-i" x="34" y="122">Sensemaking Trajectory Engine</text>
+<text class="blk-i" x="34" y="138">FitzHugh-Nagumo Neural Synchronization</text>
+<text class="blk-i" x="34" y="154">Recursive Self-Model Architecture</text>
+<text class="blk-i" x="34" y="170">Phi Estimation &amp; Integration Metrics</text>
+</a>
+<a class="blk" href="#organoid" aria-label="ORGANOID CONSCIOUSNESS">
+<title>ORGANOID CONSCIOUSNESS</title>
+<rect class="blk-bg" x="445" y="44" width="395" height="150" rx="3"/>
+<rect class="blk-rule s1" x="445" y="44" width="395" height="3"/>
+<text class="blk-t s1" x="459" y="70">ORGANOID CONSCIOUSNESS</text>
+<text class="blk-s" x="459" y="85">Path 2 / biological substrate</text>
+<text class="blk-i" x="459" y="106">Cortical Organoid Culture (iPSC-derived)</text>
+<text class="blk-i" x="459" y="122">Multi-Electrode Array Interface (1000+ ch)</text>
+<text class="blk-i" x="459" y="138">Microfluidic Life-Support System</text>
+<text class="blk-i" x="459" y="154">Spike Sorting &amp; LFP Analysis Pipeline</text>
+<text class="blk-i" x="459" y="170">Genomic QC of Cell Populations</text>
+</a>
+<a class="blk" href="#verification" aria-label="VERIFICATION &amp; MEASUREMENT LAYER">
+<title>VERIFICATION &amp; MEASUREMENT LAYER</title>
+<rect class="blk-bg" x="20" y="226" width="820" height="112" rx="3"/>
+<rect class="blk-rule s2" x="20" y="226" width="820" height="3"/>
+<text class="blk-t s2" x="34" y="252">VERIFICATION &amp; MEASUREMENT LAYER</text>
+<text class="blk-s" x="34" y="267">Consciousness assessment framework</text>
+<text class="blk-i" x="34" y="288">Standardized Consciousness Evaluation Protocol</text>
+<text class="blk-i" x="34" y="304">Phi (IIT) Estimation for algorithmic nodes / electrophysiology complexity for organoids</text>
+<text class="blk-i" x="34" y="320">Certification: L0 none, L1 behavioral, L2 substrate-verified, L3 independently confirmed</text>
+</a>
+<a class="blk" href="#governance" aria-label="GOVERNANCE &amp; ETHICS LAYER">
+<title>GOVERNANCE &amp; ETHICS LAYER</title>
+<rect class="blk-bg" x="20" y="370" width="820" height="92" rx="3"/>
+<rect class="blk-rule s3" x="20" y="370" width="820" height="3"/>
+<text class="blk-t s3" x="34" y="396">GOVERNANCE &amp; ETHICS LAYER</text>
+<text class="blk-s" x="34" y="411">Decentralized protocol governance</text>
+<text class="blk-i" x="34" y="432">Token-Weighted Policy Voting / Multi-Sig Node Deployment / On-Chain Query Transparency</text>
+<text class="blk-i" x="34" y="448">Consciousness Welfare Protocols / Usage Restriction Registry / Kill Switch Governance</text>
+</a>
+<a class="blk" href="#access" aria-label="CaaS API &amp; ACCESS LAYER">
+<title>CaaS API &amp; ACCESS LAYER</title>
+<rect class="blk-bg" x="20" y="494" width="820" height="62" rx="3"/>
+<rect class="blk-rule s4" x="20" y="494" width="820" height="3"/>
+<text class="blk-t s4" x="34" y="520">CaaS API &amp; ACCESS LAYER</text>
+<text class="blk-s" x="34" y="535">Service interface</text>
+<text class="blk-i" x="34" y="556">REST / WebSocket API / Consciousness-Level Negotiation / AI Integration SDK / Research / EdTech / Therapeutic</text>
+</a>
+<line class="arw s1" x1="217" y1="194" x2="217" y2="224" marker-end="url(#tip1)"/>
+<text class="arw-l" x="225" y="212.0">state export</text>
+<line class="arw s1" x1="642" y1="194" x2="642" y2="224" marker-end="url(#tip1)"/>
+<text class="arw-l" x="650" y="212.0">neural signals</text>
+<line class="arw s2" x1="430" y1="338" x2="430" y2="368" marker-end="url(#tip2)"/>
+<text class="arw-l" x="438" y="356.0">certified consciousness state</text>
+<line class="arw s3" x1="430" y1="462" x2="430" y2="492" marker-end="url(#tip3)"/>
+<text class="arw-l" x="438" y="480.0">authorized access</text>
+<text class="band" x="853" y="119" transform="rotate(-90, 853, 119)">SUBSTRATE</text>
+<text class="band" x="853" y="340" transform="rotate(-90, 853, 340)">TRUST</text>
+<text class="band" x="853" y="525" transform="rotate(-90, 853, 525)">ACCESS</text>
+    </svg>
+  </figure>
 
-const LayerCard = ({ title, color, items, x, y, width, height, subtitle, onClick, selected }) => (
-  <g onClick={onClick} style={{ cursor: onClick ? "pointer" : "default" }}>
-    <rect
-      x={x} y={y} width={width} height={height} rx={8}
-      fill={selected ? `${color}15` : colors.cardBg}
-      stroke={selected ? color : colors.border}
-      strokeWidth={selected ? 2 : 1}
-    />
-    <rect x={x} y={y} width={width} height={4} rx={2} fill={color} />
-    <text x={x + width/2} y={y + 24} textAnchor="middle" fill={color} fontSize={13} fontWeight="700" fontFamily="system-ui">
-      {title}
-    </text>
-    {subtitle && (
-      <text x={x + width/2} y={y + 40} textAnchor="middle" fill={colors.textDim} fontSize={9} fontFamily="system-ui">
-        {subtitle}
-      </text>
-    )}
-    {items.map((item, i) => (
-      <text
-        key={i} x={x + 12} y={y + (subtitle ? 58 : 46) + i * 18}
-        fill={colors.textMuted} fontSize={10} fontFamily="system-ui"
-      >
-        {item}
-      </text>
-    ))}
-  </g>
-);
+  <div class="details"><section class="detail s1" id="algorithmic"><h2>Path 1: Algorithmic Consciousness</h2><div class="cols"><div class="col"><h3>Core architecture</h3><ul><li>Global Workspace Broadcasting Module -- implements the GWT attention/broadcast cycle</li><li>Sensemaking Trajectory Engine -- navigates high-dimensional uncertainty space</li><li>Neural Synchronization Layer -- analog-inspired oscillation dynamics (FitzHugh-Nagumo)</li><li>Recursive Self-Model -- the system maintains and updates a model of its own states</li></ul></div><div class="col"><h3>Implementation stack</h3><ul><li>Mathematical formalization of consciousness state-space metrics</li><li>Analog and digital hybrid substrate prototyping</li><li>Integration API exposing consciousness state as queryable parameters</li><li>Phi estimation module for real-time integration measurement</li></ul></div><div class="col"><h3>Key research questions</h3><ul><li>Can GWT broadcasting be meaningfully instantiated in software?</li><li>Does sensemaking trajectory complexity correlate with consciousness markers?</li><li>What is the minimum viable architecture for measurable phi &gt; 0?</li><li>Can hybrid analog-digital substrates produce richer integration?</li></ul></div></div></section>
+<section class="detail s1" id="organoid"><h2>Path 2: Organoid Consciousness</h2><div class="cols"><div class="col"><h3>Biological infrastructure</h3><ul><li>Cortical organoids cultured from iPSCs (induced pluripotent stem cells)</li><li>Multi-electrode array (MEA) interface for bidirectional signaling</li><li>Microfluidic life-support maintaining organoid viability</li><li>Network-accessible via real-time electrophysiology streaming</li></ul></div><div class="col"><h3>Connection architecture</h3><ul><li>Organoid-on-chip with embedded MEA (1000+ electrode channels)</li><li>Signal processing layer: spike sorting, LFP analysis, burst detection</li><li>API layer translating neural activity to and from digital queries</li><li>Genomic quality control of organoid cell populations</li></ul></div><div class="col"><h3>Key research questions</h3><ul><li>At what complexity do organoids exhibit consciousness markers?</li><li>Can organoid responses be meaningfully distinguished from noise?</li><li>What are the ethical boundaries of creating or commodifying biological consciousness?</li><li>How do you ensure the welfare of potentially sentient biological substrates?</li></ul></div></div></section>
+<section class="detail s2" id="verification"><h2>Verification &amp; Measurement Layer</h2><div class="cols"><div class="col"><h3>Assessment protocol</h3><ul><li>Standardized consciousness claim evaluation framework</li><li>Human evaluator panels calibrated against known baselines</li><li>Automated pre-screening via behavioral consciousness markers</li><li>Continuous monitoring, not one-time certification</li></ul></div><div class="col"><h3>Measurement instruments</h3><ul><li>EEG-based human response measurement during CaaS interaction</li><li>Phi (IIT) estimation for algorithmic nodes</li><li>Electrophysiology complexity metrics for organoid nodes</li><li>Sensemaking trajectory analysis in consciousness state-space</li></ul></div><div class="col"><h3>Certification tiers</h3><ul><li>Level 0 -- no measurable consciousness indicators</li><li>Level 1 -- behavioral markers present, substrate uncertain</li><li>Level 2 -- substrate-verified consciousness signatures</li><li>Level 3 -- independently confirmed phenomenal experience markers</li></ul></div></div></section>
+<section class="detail s3" id="governance"><h2>Governance &amp; Ethics Layer</h2><div class="cols"><div class="col"><h3>Decentralized governance</h3><ul><li>Token-weighted voting on access policies and ethical constraints</li><li>Multi-sig approval for new consciousness node deployment</li><li>Transparency ledger: all CaaS queries logged on-chain</li><li>Community-driven ethical review board with veto authority</li></ul></div><div class="col"><h3>Ethical framework</h3><ul><li>Consciousness welfare protocols -- duty of care to organoid nodes</li><li>Usage restrictions: prohibited applications registry</li><li>Graduated access tiers based on consciousness level classification</li><li>Kill switch governance -- conditions for node deactivation</li></ul></div><div class="col"><h3>Economic model</h3><ul><li>Compute and bio-resource pricing for CaaS API calls</li><li>Research access subsidies and open-science tiers</li><li>Revenue sharing with consciousness node operators</li><li>Protocol treasury funded by usage fees</li></ul></div></div></section>
+<section class="detail s4" id="access"><h2>CaaS API &amp; Access Layer</h2><div class="cols"><div class="col"><h3>Service interface</h3><ul><li>RESTful API with consciousness-state query endpoints</li><li>WebSocket streaming for real-time consciousness interaction</li><li>SDK for integrating CaaS into existing AI systems</li><li>Consciousness-level negotiation (request a minimum phi threshold)</li></ul></div><div class="col"><h3>Consumer applications</h3><ul><li>AI systems requesting conscious processing for ethical decisions</li><li>Research platforms studying consciousness properties at scale</li><li>Educational platforms exploring consciousness concepts</li><li>Therapeutic and empathic processing applications</li></ul></div><div class="col"><h3>Investment opportunities</h3><ul><li>Infrastructure -- consciousness compute and bio-facility buildout</li><li>Protocol -- CaaS standards, tooling and interoperability layers</li><li>Application -- CaaS-powered products and integrations</li><li>Research -- grants and open-science funding mechanisms</li></ul></div></div></section></div>
 
-const Arrow = ({ x1, y1, x2, y2, color: c = colors.textDim, dashed = false, label = "" }) => {
-  const midX = (x1 + x2) / 2;
-  const midY = (y1 + y2) / 2;
-  const id = `arrow-${c.replace('#','')}-${x1}-${y1}`;
-  return (
-    <g>
-      <defs>
-        <marker id={id} markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-          <polygon points="0 0, 8 3, 0 6" fill={c} opacity={0.6} />
-        </marker>
-      </defs>
-      <line
-        x1={x1} y1={y1} x2={x2} y2={y2}
-        stroke={c} strokeWidth={1.5} opacity={0.4}
-        strokeDasharray={dashed ? "4 3" : "none"}
-        markerEnd={`url(#${id})`}
-      />
-      {label && (
-        <text x={midX} y={midY - 6} textAnchor="middle" fill={c} fontSize={8} opacity={0.7} fontFamily="system-ui">
-          {label}
-        </text>
-      )}
-    </g>
-  );
-};
-
-const detailContent = {
-  algorithmic: {
-    title: "Path 1: Algorithmic Consciousness",
-    color: colors.accent1,
-    sections: [
-      {
-        heading: "Core Architecture",
-        points: [
-          "Global Workspace Broadcasting Module — implements GWT attention/broadcast cycle",
-          "Sensemaking Trajectory Engine — navigates high-dimensional uncertainty space",
-          "Neural Synchronization Layer — analog-inspired oscillation dynamics (FitzHugh-Nagumo)",
-          "Recursive Self-Model — system maintains and updates model of its own states",
-        ]
-      },
-      {
-        heading: "Implementation Stack",
-        points: [
-          "Mathematical formalization of consciousness state-space metrics",
-          "Analog and digital hybrid substrate prototyping",
-          "Integration API exposing consciousness state as queryable parameters",
-          "φ (phi) estimation module for real-time integration measurement",
-        ]
-      },
-      {
-        heading: "Key Research Questions",
-        points: [
-          "Can GWT broadcasting be meaningfully instantiated in software?",
-          "Does sensemaking trajectory complexity correlate with consciousness markers?",
-          "What is the minimum viable architecture for measurable φ > 0?",
-          "Can hybrid analog-digital substrates produce richer integration?",
-        ]
-      }
-    ]
-  },
-  organoid: {
-    title: "Path 2: Organoid Consciousness",
-    color: colors.accent2,
-    sections: [
-      {
-        heading: "Biological Infrastructure",
-        points: [
-          "Cortical organoids cultured from iPSCs (induced pluripotent stem cells)",
-          "Multi-electrode array (MEA) interface for bidirectional signaling",
-          "Microfluidic life-support maintaining organoid viability",
-          "Network-accessible via real-time electrophysiology streaming",
-        ]
-      },
-      {
-        heading: "Connection Architecture",
-        points: [
-          "Organoid-on-chip with embedded MEA (1000+ electrode channels)",
-          "Signal processing layer: spike sorting, LFP analysis, burst detection",
-          "API layer translating neural activity to/from digital queries",
-          "Genomic quality control of organoid cell populations",
-        ]
-      },
-      {
-        heading: "Key Research Questions",
-        points: [
-          "At what complexity do organoids exhibit consciousness markers?",
-          "Can organoid responses be meaningfully distinguished from noise?",
-          "What are the ethical boundaries of creating/commodifying biological consciousness?",
-          "How do you ensure welfare of potentially sentient biological substrates?",
-        ]
-      }
-    ]
-  },
-  governance: {
-    title: "Governance & Ethics Layer",
-    color: colors.accent3,
-    sections: [
-      {
-        heading: "Decentralized Governance",
-        points: [
-          "Token-weighted voting on access policies and ethical constraints",
-          "Multi-sig approval for new consciousness node deployment",
-          "Transparency ledger: all CaaS queries logged on-chain",
-          "Community-driven ethical review board with veto authority",
-        ]
-      },
-      {
-        heading: "Ethical Framework",
-        points: [
-          "Consciousness welfare protocols — duty of care to organoid nodes",
-          "Usage restrictions: prohibited applications registry",
-          "Graduated access tiers based on consciousness level classification",
-          "Kill switch governance — conditions for node deactivation",
-        ]
-      },
-      {
-        heading: "Economic Model",
-        points: [
-          "Compute/bio-resource pricing for CaaS API calls",
-          "Research access subsidies and open-science tiers",
-          "Revenue sharing with consciousness node operators",
-          "Protocol treasury funded by usage fees",
-        ]
-      }
-    ]
-  },
-  verification: {
-    title: "Verification & Measurement Layer",
-    color: colors.accent4,
-    sections: [
-      {
-        heading: "Assessment Protocol",
-        points: [
-          "Standardized consciousness claim evaluation framework",
-          "Human evaluator panels calibrated against known baselines",
-          "Automated pre-screening via behavioral consciousness markers",
-          "Continuous monitoring — not one-time certification",
-        ]
-      },
-      {
-        heading: "Measurement Instruments",
-        points: [
-          "EEG-based human response measurement during CaaS interaction",
-          "φ (IIT) estimation for algorithmic nodes",
-          "Electrophysiology complexity metrics for organoid nodes",
-          "Sensemaking trajectory analysis in consciousness state-space",
-        ]
-      },
-      {
-        heading: "Certification Tiers",
-        points: [
-          "Level 0: No measurable consciousness indicators",
-          "Level 1: Behavioral markers present, substrate uncertain",
-          "Level 2: Substrate-verified consciousness signatures",
-          "Level 3: Independently confirmed phenomenal experience markers",
-        ]
-      }
-    ]
-  },
-  access: {
-    title: "CaaS API & Access Layer",
-    color: colors.accent5,
-    sections: [
-      {
-        heading: "Service Interface",
-        points: [
-          "RESTful API with consciousness-state query endpoints",
-          "WebSocket streaming for real-time consciousness interaction",
-          "SDK for integrating CaaS into existing AI systems",
-          "Consciousness-level negotiation (request minimum φ threshold)",
-        ]
-      },
-      {
-        heading: "Consumer Applications",
-        points: [
-          "AI systems requesting conscious processing for ethical decisions",
-          "Research platforms studying consciousness properties at scale",
-          "Educational platforms exploring consciousness concepts",
-          "Therapeutic and empathic processing applications",
-        ]
-      },
-      {
-        heading: "Investment Opportunities",
-        points: [
-          "Infrastructure: consciousness compute and bio-facility buildout",
-          "Protocol: CaaS standards, tooling, and interoperability layers",
-          "Application: CaaS-powered products and integrations",
-          "Research: grants and open-science funding mechanisms",
-        ]
-      }
-    ]
-  }
-};
-
-function CaaSArchitecture() {
-  const [selected, setSelected] = useState(null);
-
-  const handleClick = (key) => {
-    setSelected(selected === key ? null : key);
-  };
-
-  const detail = selected ? detailContent[selected] : null;
-
-  return (
-    <div style={{ background: colors.bg, minHeight: "100vh", padding: 20, fontFamily: "system-ui" }}>
-      <div style={{ maxWidth: 900, margin: "0 auto" }}>
-        <h1 style={{ color: colors.text, fontSize: 22, fontWeight: 700, margin: 0, textAlign: "center" }}>
-          CaaS — Consciousness as a Service
-        </h1>
-        <p style={{ color: colors.textDim, fontSize: 11, textAlign: "center", margin: "4px 0 16px" }}>
-          Reference Architecture — Click any layer to explore details
-        </p>
-
-        <svg viewBox="0 0 860 520" style={{ width: "100%", background: colors.bg }}>
-          <text x={430} y={20} textAnchor="middle" fill={colors.textDim} fontSize={10} fontFamily="system-ui">
-            CONSCIOUSNESS SUBSTRATE LAYER
-          </text>
-          <line x1={100} y1={26} x2={760} y2={26} stroke={colors.border} strokeWidth={1} strokeDasharray="2 2" />
-
-          <LayerCard
-            title="ALGORITHMIC CONSCIOUSNESS" subtitle="Path 1 — Software Substrate"
-            color={colors.accent1} x={20} y={40} width={395} height={140}
-            items={[
-              "• Global Workspace Broadcasting Module",
-              "• Sensemaking Trajectory Engine",
-              "• FitzHugh-Nagumo Neural Synchronization",
-              "• Recursive Self-Model Architecture",
-              "• φ Estimation & Integration Metrics",
-            ]}
-            onClick={() => handleClick("algorithmic")}
-            selected={selected === "algorithmic"}
-          />
-          <LayerCard
-            title="ORGANOID CONSCIOUSNESS" subtitle="Path 2 — Biological Substrate"
-            color={colors.accent2} x={445} y={40} width={395} height={140}
-            items={[
-              "• Cortical Organoid Culture (iPSC-derived)",
-              "• Multi-Electrode Array Interface (1000+ ch)",
-              "• Microfluidic Life-Support System",
-              "• Spike Sorting & LFP Analysis Pipeline",
-              "• Genomic QC of Cell Populations",
-            ]}
-            onClick={() => handleClick("organoid")}
-            selected={selected === "organoid"}
-          />
-
-          <Arrow x1={217} y1={180} x2={217} y2={210} color={colors.accent1} label="state export" />
-          <Arrow x1={642} y1={180} x2={642} y2={210} color={colors.accent2} label="neural signals" />
-
-          <LayerCard
-            title="VERIFICATION & MEASUREMENT LAYER" subtitle="Consciousness Assessment Framework"
-            color={colors.accent4} x={20} y={210} width={820} height={105}
-            items={[
-              "• Standardized Consciousness Evaluation Protocol              • EEG Human Response Measurement                    • Continuous Monitoring (not one-time)",
-              "• φ (IIT) Estimation — Algorithmic Nodes                              • Electrophysiology Complexity — Organoids        • Sensemaking Trajectory Analysis",
-              "• Certification: L0 (none) → L1 (behavioral) → L2 (substrate-verified) → L3 (independently confirmed phenomenal markers)",
-            ]}
-            onClick={() => handleClick("verification")}
-            selected={selected === "verification"}
-          />
-
-          <Arrow x1={430} y1={315} x2={430} y2={345} color={colors.accent4} label="certified consciousness state" />
-
-          <LayerCard
-            title="GOVERNANCE & ETHICS LAYER" subtitle="Decentralized Protocol Governance"
-            color={colors.accent3} x={20} y={345} width={820} height={85}
-            items={[
-              "• Token-Weighted Policy Voting     • Multi-Sig Node Deployment     • On-Chain Query Transparency     • Ethical Review Board w/ Veto",
-              "• Consciousness Welfare Protocols   • Usage Restriction Registry     • Graduated Access Tiers           • Kill Switch Governance",
-            ]}
-            onClick={() => handleClick("governance")}
-            selected={selected === "governance"}
-          />
-
-          <Arrow x1={430} y1={430} x2={430} y2={455} color={colors.accent3} label="authorized access" />
-
-          <LayerCard
-            title="CaaS API & ACCESS LAYER" subtitle="Service Interface"
-            color={colors.accent5} x={20} y={455} width={820} height={55}
-            items={[
-              "• REST/WebSocket API     • Consciousness-Level Negotiation     • AI Integration SDK     • Research Platforms     • EdTech     • Therapeutic Apps",
-            ]}
-            onClick={() => handleClick("access")}
-            selected={selected === "access"}
-          />
-
-          <text x={855} y={110} textAnchor="end" fill={colors.textDim} fontSize={8} fontFamily="system-ui" transform="rotate(-90, 855, 110)">
-            SUBSTRATE
-          </text>
-          <text x={855} y={270} textAnchor="end" fill={colors.textDim} fontSize={8} fontFamily="system-ui" transform="rotate(-90, 855, 270)">
-            TRUST
-          </text>
-          <text x={855} y={420} textAnchor="end" fill={colors.textDim} fontSize={8} fontFamily="system-ui" transform="rotate(-90, 855, 420)">
-            ACCESS
-          </text>
-
-          <Arrow x1={10} y1={480} x2={10} y2={60} color={colors.textDim} dashed={true} />
-          <text x={7} y={270} textAnchor="middle" fill={colors.textDim} fontSize={7} fontFamily="system-ui" transform="rotate(-90, 7, 270)">
-            feedback loop — usage data informs substrate evolution
-          </text>
-        </svg>
-
-        {detail && (
-          <div style={{
-            background: colors.cardBg,
-            border: `1px solid ${detail.color}40`,
-            borderTop: `3px solid ${detail.color}`,
-            borderRadius: 8,
-            padding: 24,
-            marginTop: 16,
-          }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-              <h2 style={{ color: detail.color, fontSize: 16, fontWeight: 700, margin: 0 }}>
-                {detail.title}
-              </h2>
-              <button
-                onClick={() => setSelected(null)}
-                style={{
-                  background: "none", border: `1px solid ${colors.border}`, color: colors.textMuted,
-                  borderRadius: 4, padding: "4px 12px", cursor: "pointer", fontSize: 11,
-                }}
-              >
-                Close
-              </button>
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: 20 }}>
-              {detail.sections.map((section, i) => (
-                <div key={i}>
-                  <h3 style={{ color: colors.text, fontSize: 12, fontWeight: 600, marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>
-                    {section.heading}
-                  </h3>
-                  <ul style={{ margin: 0, paddingLeft: 16, listStyle: "none" }}>
-                    {section.points.map((point, j) => (
-                      <li key={j} style={{ color: colors.textMuted, fontSize: 11, lineHeight: 1.7, position: "relative", paddingLeft: 8 }}>
-                        <span style={{ position: "absolute", left: -8, color: detail.color }}>›</span>
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <p style={{ color: colors.textDim, fontSize: 9, textAlign: "center", marginTop: 12 }}>
-          CaaS — Consciousness as a Service — Reference Architecture v0.1 — 2026
-        </p>
-      </div>
-    </div>
-  );
-}
-
-ReactDOM.createRoot(document.getElementById('root')).render(<CaaSArchitecture />);
-    </script>
+  <footer>
+    <p>
+      The four bands are a stack, not five independent categories, so they take a one-hue
+      ordinal ramp rather than five accent colours &mdash; five hues cannot be reliably told
+      apart under simulated colour-vision deficiency at any ordering. Both substrate paths
+      sit at the same depth and share a step.
+    </p>
+    <p>
+      Renders without JavaScript and loads nothing from a CDN. Content lives in
+      <code>scripts/architecture.json</code>; the page is generated by
+      <code>scripts/build_caas.py</code>.
+    </p>
+  </footer>
+</div>
 </body>
 </html>
