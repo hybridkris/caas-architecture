@@ -256,7 +256,8 @@ python3 scripts/build_caas.py
 
 The build is deterministic — rerunning reproduces the file byte-for-byte.
 
-The page renders **without JavaScript and loads nothing from a CDN**. The previous
+The page renders **without JavaScript for any of its content**, and loads nothing
+from a CDN apart from the analytics tag -- see below. The previous
 version pulled React, ReactDOM and Babel-standalone from cdnjs and transpiled JSX in
 the browser on every load; the diagram is now static SVG and every detail section is
 present in the DOM, with the diagram layers as anchors into them.
@@ -278,3 +279,9 @@ Heavy Condensed for headings, Plantin for running text, OCR B for labels and dia
 text. All three are commercial Monotype faces and are **not bundled**; each stack names
 the real face first and falls back if it is absent. The file is duplicated rather than
 shared, because Pages cannot pull a file across repositories.
+
+## Analytics
+
+These pages carry the Google Analytics (GA4) tag `G-48RJDXZTPJ`. It is the one
+external request they make, and the one thing here not served from this repo.
+Everything else -- CSS, fonts, figures -- is still inlined.
